@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 240">
+ <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#151617"/><stop offset=".58" stop-color="#2a2a2b"/><stop offset="1" stop-color="#151617"/></linearGradient></defs>
+ <rect width="540" height="240" fill="url(#sky)"/>
+ <path stroke="#414143" fill="none" stroke-width=".8" d="
+M180.0 113L-810 240
+M189.0 113L-702 240
+M198.0 113L-594 240
+M207.0 113L-486 240
+M216.0 113L-378 240
+M225.0 113L-270 240
+M234.0 113L-162 240
+M243.0 113L-54 240
+M252.0 113L54 240
+M261.0 113L162 240
+M270.0 113L270 240
+M279.0 113L378 240
+M288.0 113L486 240
+M297.0 113L594 240
+M306.0 113L702 240
+M315.0 113L810 240
+M324.0 113L918 240
+M333.0 113L1026 240
+M342.0 113L1134 240
+M351.0 113L1242 240
+M360.0 113L1350 240
+M0 114H540
+M0 117H540
+M0 121H540
+M0 127H540
+M0 135H540
+M0 146H540
+M0 161H540
+M0 182H540
+M0 211H540
+"/><g stroke="#ffb453" stroke-width="1.8" stroke-linejoin="round"><path fill="#1b1b1c" fill-opacity=".82" d="M218 86l52-21 52 21v67l-52 24-52-24z"/><path fill="none" d="M218 86l52 22 52-22m-52 22v69"/><path opacity=".45" fill="none" d="M218 153l52-22 52 22m-52-22V65"/></g></svg>

@@ -1,0 +1,68 @@
+name: Linux
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install build and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libfontconfig1-dev desktop-file-utils \
+            xvfb xauth xdotool fonts-dejavu-core libegl1 libgl1 libgl1-mesa-dri \
+            libxkbcommon-x11-0 libxrandr2 libxi6 libxcursor1
+          rustup update stable --no-self-update
+          rustup default stable
+          rustup component add clippy rustfmt
+      - run: desktop-file-validate kiln.desktop
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: cargo build --locked --release
+      - name: Assemble Linux archive
+        run: |
+          mkdir -p dist/kiln-linux-x86_64/docs
+          cp docs/*.png dist/kiln-linux-x86_64/docs/
+          cp target/release/kiln ui/kiln.svg kiln.desktop README.md LICENSE \
+            CONTRIBUTING.md CHANGELOG.md dist/kiln-linux-x86_64/
+          tar -C dist -czf kiln-linux-x86_64.tar.gz kiln-linux-x86_64
+          tar --transform='s,^,kiln-source/,' -czf kiln-source.tar.gz \
+            .github .gitignore Cargo.toml Cargo.lock build.rs src ui docs kiln.desktop \
+            flake.nix flake.lock README.md CONTRIBUTING.md CHANGELOG.md LICENSE
+          sha256sum kiln-linux-x86_64.tar.gz kiln-source.tar.gz > SHA256SUMS
+      - name: Test unpacked launcher
+        run: |
+          sha256sum -c SHA256SUMS
+          HOME="$(mktemp -d)"
+          export HOME
+          export XDG_CONFIG_HOME="$HOME/.config"
+          mkdir -p "$HOME/Projects/Orbit"
+          echo '{"FileVersion":3,"EngineAssociation":"5.9"}' > "$HOME/Projects/Orbit/Orbit.uproject"
+          tar -xzf kiln-linux-x86_64.tar.gz -C "$HOME"
+          cd "$HOME/kiln-linux-x86_64"
+          ./kiln --version
+          ./kiln list | grep -F "$HOME/Projects/Orbit/Orbit.uproject"
+          timeout 20s xvfb-run -a bash -e <<'EOF'
+            ./kiln import &
+            pid=$!
+            xdotool search --sync --onlyvisible --name "^Kiln$" windowfocus key ctrl+o
+            xdotool type --delay 10 "$HOME/Projects/Orbit/Orbit.uproject"
+            xdotool key Return Escape
+            wait "$pid"
+          EOF
+          grep -F "$HOME/Projects/Orbit/Orbit.uproject" "$HOME/.config/kiln/settings.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kiln-linux-x86_64
+          path: |
+            kiln-linux-x86_64.tar.gz
+            kiln-source.tar.gz
+            SHA256SUMS

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kiln
+Comment=Launch Unreal Engine projects
+Exec=kiln import %F
+MimeType=application/x-uproject;
+StartupWMClass=kiln
+Icon=kiln
+Categories=Development;

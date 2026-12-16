@@ -1,0 +1,28 @@
+name: Bug
+description: Report a reproducible failure on Linux
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Kiln version, distribution, desktop and display protocol
+      placeholder: Kiln 0.2.0, Fedora, KDE Plasma, Wayland
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Unreal version and installation type
+      placeholder: UE 5.9, installed Linux build
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce and expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Actual behavior and relevant errors
+      description: Remove private paths, project content and credentials before posting.
+    validations:
+      required: true

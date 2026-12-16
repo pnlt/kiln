@@ -1,0 +1,5 @@
+/target
+/dist
+/result
+/kiln-*.tar.gz
+/SHA256SUMS
