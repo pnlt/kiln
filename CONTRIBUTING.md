@@ -2,7 +2,7 @@
 
 Keep the main workflow short. Find a project, choose an engine when needed, launch.
 
-Run `nix develop` for the pinned Linux toolchain or use the dependencies in the README.
+Run `nix develop` for the pinned Linux toolchain or install the [source build dependencies](docs/installation.md#from-source).
 
 ```sh
 cargo fmt --check

@@ -29,8 +29,8 @@ jobs:
       - run: cargo build --locked --release
       - name: Assemble Linux archive
         run: |
-          mkdir -p dist/kiln-linux-x86_64/docs
-          cp docs/*.png dist/kiln-linux-x86_64/docs/
+          mkdir -p dist/kiln-linux-x86_64
+          cp --parents ui/kiln.svg docs/*.md docs/*.png dist/kiln-linux-x86_64/
           cp target/release/kiln ui/kiln.svg kiln.desktop README.md LICENSE \
             CONTRIBUTING.md CHANGELOG.md dist/kiln-linux-x86_64/
           tar -C dist -czf kiln-linux-x86_64.tar.gz kiln-linux-x86_64
